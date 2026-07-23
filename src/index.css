@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Syne', sans-serif;
+  --font-sans: 'Outfit', sans-serif;
+
+  --color-ink: #06101f;
+  --color-ink-soft: #0a182c;
+  --color-panel: rgba(20, 42, 72, 0.72);
+  --color-line: rgba(140, 190, 240, 0.22);
+  --color-mist: #a8c4de;
+  --color-snow: #f2f8ff;
+  --color-blue: #4ba8f7;
+  --color-blue-bright: #7cc8ff;
+  --color-blue-deep: #2b7fd9;
+  --color-green: #22c55e;
+  --color-green-soft: #4ade80;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    font-family: var(--font-sans);
+    color: var(--color-snow);
+    background: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100svh;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-blue) 45%, transparent);
+    color: white;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.08),
+      rgba(255, 255, 255, 0.03)
+    );
+    border: 1px solid var(--color-line);
+    backdrop-filter: blur(18px);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+      0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 40px rgba(75, 168, 247, 0.4);
+  }
+
+  .hero-grid {
+    background-image:
+      radial-gradient(
+        ellipse 80% 55% at 50% -10%,
+        rgba(75, 168, 247, 0.32),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 50% 40% at 85% 30%,
+        rgba(124, 200, 255, 0.2),
+        transparent 50%
+      ),
+      radial-gradient(
+        ellipse 40% 35% at 10% 70%,
+        rgba(43, 127, 217, 0.16),
+        transparent 50%
+      ),
+      linear-gradient(180deg, #06101f 0%, #0a1a30 45%, #06101f 100%);
+  }
+
+  .noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+}
