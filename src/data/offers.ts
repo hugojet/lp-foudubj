@@ -28,7 +28,7 @@ export type Offer = {
   }
 }
 
-const OFFER_LINK = 'https://taap.it/foudublackjack'
+const OFFER_LINK = 'http://t.me/foudublackjack_bonus_bot'
 
 export const offers: Offer[] = [
   {
